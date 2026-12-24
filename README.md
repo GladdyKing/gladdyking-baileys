@@ -1898,6 +1898,14 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 A big thank you to **Amon ([amondev254](https://github.com/amondev254))** — the super helper behind GLADDY-BAILEYS. Amon did the heavy work: the engine, the features, the fixes and most of the code in this library. Gladdy King owns and leads the project. Amon helps make it work. This library would not exist without him.
 
+Amon, thank you for the long hours, the ideas and the support. You helped a lot, and this project is better because of you. 🙏
+
+**Find Amon here:**
+- **WhatsApp:** 0138300850
+- **Telegram:** [@Demon_lord_dev](https://t.me/Demon_lord_dev)
+- **WhatsApp Channel:** [Follow the AMON-XMD channel on WhatsApp](https://whatsapp.com/channel/0029VbDyZnG7NoZzRQbTHY0z)
+- **GitHub:** [amondev254](https://github.com/amondev254)
+
 ---
 
 <div align="center">
