@@ -12,7 +12,9 @@
 
 This is **GLADDY-BAILEYS** — a fork of the Baileys WhatsApp Web API, built for GLADDY-XD bots that run in real groups with real people. It does everything upstream Baileys does, plus the things bots actually need day to day: LID mapping so you always know who sent a message, view-once recovery, group statuses, channels, HD media, AI groups, chat themes and wallpapers, audio stickers, pairing codes, and the security fixes upstream hasn't shipped yet. Drop-in replacement for `@whiskeysockets/baileys` — same API, more of it works.
 
-**Maintainers:** Gladdy King ([GladdyKing](https://github.com/GladdyKing)) · Amon ([amondev254](https://github.com/amondev254))
+**Owner & Lead:** Gladdy King ([GladdyKing](https://github.com/GladdyKing))
+
+**Super Helper & Special Thanks:** Amon ([amondev254](https://github.com/amondev254)) — Amon built the engine and wrote most of the code in this library. Thank you, Amon! 🙏
 
 **Links:** [GitHub](https://github.com/GladdyKing) · [WhatsApp Channel](https://whatsapp.com/channel/0029VbAhyS28aKvMWmEiHt1M) · [Developer WhatsApp](https://wa.me/263713651034)
 
@@ -1890,13 +1892,17 @@ This project is **NOT** affiliated with, authorized, maintained, sponsored, or e
 
 MIT License. See [LICENSE](LICENSE) for details.
 
-**Credits:** Original Baileys by [WhiskeySockets](https://github.com/WhiskeySockets/Baileys) · GLADDY-BAILEYS enhancements by **Gladdy King (GladdyKing)** & **Amon (amondev254)**
+**Credits:** Original Baileys by [WhiskeySockets](https://github.com/WhiskeySockets/Baileys) · GLADDY-BAILEYS led by **Gladdy King (GladdyKing)**
+
+## 🙏 Special Thanks
+
+A big thank you to **Amon ([amondev254](https://github.com/amondev254))** — the super helper behind GLADDY-BAILEYS. Amon did the heavy work: the engine, the features, the fixes and most of the code in this library. Gladdy King owns and leads the project. Amon helps make it work. This library would not exist without him.
 
 ---
 
 <div align="center">
 
- **gladdy-baileys** — built by **Gladdy King** & **Amon**
+ **gladdy-baileys** — led by **Gladdy King** · built with the help of **Amon**
 
 *The most powerful WhatsApp automation toolkit*
 
