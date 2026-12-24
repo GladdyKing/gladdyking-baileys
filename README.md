@@ -1,4 +1,7 @@
-# GLADDY-BAILEYS
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?color=gradient&customColorList=6&type=waving&height=200&section=header&text=GLADDY-BAILEYS&fontSize=58&animation=fadeIn&fontAlignY=38&desc=WhatsApp+Web+API+for+real+bots&descSize=18&descAlignY=60" width="100%" alt="GLADDY-BAILEYS"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=900&color=25D366&center=true&vCenter=true&width=700&height=50&lines=LID+mapping+built+in%3BView+once%2C+channels%2C+group+statuses%3BPairing+codes+in+one+call%3BBuilt+by+Gladdy+King+with+Amon" alt="GLADDY-BAILEYS features"/>
+</div>
 
 <div align="center">
 
@@ -28,14 +31,39 @@ This is **GLADDY-BAILEYS** — a fork of the Baileys WhatsApp Web API, built for
 
 ---
 
+<div align="center">
+
+[**⭐ Features**](#-features) &nbsp;•&nbsp; [**📦 Install**](#-installation) &nbsp;•&nbsp; [**🚀 Quick Start**](#-quick-start) &nbsp;•&nbsp; [**🆔 LID**](#-lid-mapping-system) &nbsp;•&nbsp; [**👥 Devs**](#-meet-the-devs)
+
+</div>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
+
+## ✨ Why GLADDY-BAILEYS
+
+| 🆔 Know the sender | 👁️ View once | 📲 Easy pairing |
+|:---:|:---:|:---:|
+| LID to phone number mapping | Send and recover view-once media | One call gives a code and session ID |
+| **🎨 Chat themes** | **🧩 Rich messages** | **🗄️ Small sessions** |
+| Wallpapers and colors | Buttons, carousels, AI-style replies | One SQLite file |
+
+## 👥 Meet the Devs
+
+<div align="center">
+<img src="assets/devs.svg" width="100%" alt="Stick figures of Gladdy King waving and Amon typing"/>
+</div>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
+
 ## 📑 Table of Contents
+
+<details>
+<summary>Open the full list</summary>
 
 - [📋 Changelog](#-changelog)
 - [⭐ Features](#-features)
 - [📦 Installation](#-installation)
-  - [Via npm](#via-npm)
-  - [Via Yarn](#via-yarn)
-  - [From GitHub (edge)](#from-github-edge)
+  - [From GitHub](#from-github)
   - [Drop-in replacement for `@whiskeysockets/baileys`](#drop-in-replacement-for-whiskeysocketsbaileys)
 - [🚀 Quick Start](#-quick-start)
 - [🔗 Connection & Configuration](#-connection--configuration)
@@ -77,6 +105,10 @@ This is **GLADDY-BAILEYS** — a fork of the Baileys WhatsApp Web API, built for
 - [🆘 Getting Help](#-getting-help)
 - [📄 License](#-license)
 
+</details>
+
+---
+
 ## 📋 Changelog
 
 Every version and what changed in it is listed in [CHANGELOG.md](CHANGELOG.md).
@@ -99,7 +131,7 @@ A quick tour of what you get out of the box
 - **Group Music Status** — `sendGroupMusicStatus()` posts a group status video with an embedded song (title, artist, artwork) and the official player UI
 - **Premium Stickers** — send stickers with the premium flag (`premium: 1`) for animated Lottie `.was` stickers
 - **Status Reactions** — reactions to contacts' statuses land for both LID and phone-number contacts (addressing mode auto-aligned)
-- **Full LID Identity Resolution** — Bidirectional LIDPN mapping with LRU cache, USync lookup, and persistent storage
+- **Full LID Identity Resolution** — Bidirectional LID↔PN mapping with LRU cache, USync lookup, and persistent storage
 - **Pairing Handler** — `startPairing()` generates a pairing code fast (no artificial delays, capped number check), keeps the code valid across reconnects, and hands you the session ID on connect
 - **Chat Wallpaper** — Set a custom group chat wallpaper/theme image with `CHAT_THEME_SETTING` (encrypted upload + `chat_theme` envelope)
 - **Chat Themes** — Set built-in chat theme presets or a solid background color with doodle toggle, no image upload needed
@@ -124,6 +156,9 @@ A quick tour of what you get out of the box
 ---
 
 ## 📦 Installation
+
+> [!NOTE]
+> This repository is private, so installing from GitHub only works for accounts that have access.
 
 ### From GitHub
 ```bash
@@ -326,6 +361,10 @@ sock.ev.on('creds.update', async (creds) => await db.saveAuthCreds(creds));
 
 ## 🆔 LID Mapping System
 
+<div align="center">
+<img src="assets/lid-flow.svg" width="100%" alt="A @lid message goes through the LID store to give a phone number"/>
+</div>
+
 > [!IMPORTANT]
 > **This is one of the most critical new features in this fork.** WhatsApp is migrating groups to use Linked Identity (LID) JIDs — identifiers in the `@lid` domain that replace `@s.whatsapp.net` phone-number JIDs for privacy and cross-platform reasons. If you receive a message from `1234567890:0@lid` and don't have a mapping, you cannot identify the sender.
 
@@ -335,8 +374,8 @@ sock.ev.on('creds.update', async (creds) => await db.saveAuthCreds(creds));
 A **Linked Identity (LID)** is an opaque numeric identifier assigned to each WhatsApp account in the `@lid` domain. WhatsApp uses LIDs in groups to decouple a person's phone number from their group identity. The LID is stable across phone number changes and is used for the Signal encryption protocol in newer group types.
 
 ```
-Standard JID: 254712345678@s.whatsapp.net phone number visible
-LID JID: 9876543210:0@lid opaque — phone number hidden
+Standard JID: 254712345678@s.whatsapp.net → phone number visible
+LID JID: 9876543210:0@lid → opaque, phone number hidden
 ```
 
 </details>
@@ -350,12 +389,12 @@ This fork implements `LIDMappingStore` in `src/Signal/lid-mapping.ts`:
 │ LIDMappingStore │
 │ │
 │ LRU Cache (3-day TTL, auto-purge) │
-│ pn:{pnUser} lidUser │
-│ lid:{lidUser} pnUser │
+│ pn:{pnUser} → lidUser │
+│ lid:{lidUser} → pnUser │
 │ │
 │ SignalKeyStoreWithTransaction │
-│ lid-mapping/{pnUser} lidUser │
-│ lid-mapping/{lidUser}_reverse pnUser │
+│ lid-mapping/{pnUser} → lidUser │
+│ lid-mapping/{lidUser}_reverse → pnUser │
 │ │
 │ USync Lookup (UsyncLIDProtocol) │
 │ Query WhatsApp servers via w:sync IQ │
@@ -365,8 +404,8 @@ This fork implements `LIDMappingStore` in `src/Signal/lid-mapping.ts`:
 **Persistent file naming** (with `useMultiFileAuthState`):
 ```
 Session/
- lid-mapping-{pnUser}.json pnUser lidUser
- lid-mapping-{lidUser}_reverse.json lidUser pnUser (reverse lookup)
+ lid-mapping-{pnUser}.json    pnUser → lidUser
+ lid-mapping-{lidUser}_reverse.json    lidUser → pnUser (reverse lookup)
 ```
 
 </details>
@@ -386,7 +425,7 @@ console.log('My LID:', myLid); // e.g. "9876543210@lid"
 <details>
 <summary>The <code>lidDbMigrated</code> login flag</summary>
 
-The login payload includes `lidDbMigrated: false`. This signals to WhatsApp that the client has not yet migrated its local LID database, which causes WhatsApp to push down a full set of LIDPN mappings on the initial connection — seeding your local store automatically.
+The login payload includes `lidDbMigrated: false`. This signals to WhatsApp that the client has not yet migrated its local LID database, which causes WhatsApp to push down a full set of LID↔PN mappings on the initial connection — seeding your local store automatically.
 
 </details>
 <details>
@@ -394,11 +433,11 @@ The login payload includes `lidDbMigrated: false`. This signals to WhatsApp that
 
 ```typescript
 // On the socket (via SignalRepositoryWithLIDStore):
-sock.signalRepository.lidMapping.getPNForLID(lidJid) // string | null
-sock.signalRepository.lidMapping.getLIDForPN(pnJid) // string | null
-sock.signalRepository.lidMapping.getPNsForLIDs(lidJids[]) // LIDMapping[] | null
-sock.signalRepository.lidMapping.getLIDsForPNs(pnJids[]) // LIDMapping[] | null
-sock.signalRepository.lidMapping.storeLIDPNMappings(pairs[]) // void
+sock.signalRepository.lidMapping.getPNForLID(lidJid) // Promise<string | null>
+sock.signalRepository.lidMapping.getLIDForPN(pnJid) // Promise<string | null>
+sock.signalRepository.lidMapping.getPNsForLIDs(lidJids[]) // Promise<LIDMapping[] | null>
+sock.signalRepository.lidMapping.getLIDsForPNs(pnJids[]) // Promise<LIDMapping[] | null>
+sock.signalRepository.lidMapping.storeLIDPNMappings(pairs[]) // Promise<void>
 
 // Type:
 type LIDMapping = { lid: string; pn: string }
@@ -426,7 +465,7 @@ sock.ev.on('creds.update', saveCreds);
 // Wire up LID globals for use throughout your bot
 globalThis.resolvePhoneFromLid = (lidJid) => {
  // synchronous — only works if the mapping is already cached
- return null;
+ return lidPhoneCache.get(lidJid.split('@')[0].split(':')[0]) ?? null;
 };
 
 globalThis.resolvePhoneFromLidAsync = async (lidJid) => {
@@ -434,12 +473,10 @@ globalThis.resolvePhoneFromLidAsync = async (lidJid) => {
 };
 
 // Keep the in-memory cache warm from live LID mapping events
-sock.ev.on('lid-mapping.update', (map) => {
- for (const [lid, pn] of Object.entries(map)) {
+sock.ev.on('lid-mapping.update', ({ lid, pn }) => {
  const lidNum = lid.split('@')[0].split(':')[0];
- const phone = String(pn).split('@')[0].split(':')[0].replace(/\D/g, '');
+ const phone = pn.split('@')[0].split(':')[0].replace(/\D/g, '');
  if (lidNum && phone) lidPhoneCache.set(lidNum, phone);
- }
 });
 
 // Resolving a sender from a group message
@@ -448,7 +485,7 @@ sock.ev.on('messages.upsert', async ({ messages }) => {
  const sender = m.key.participant || m.key.remoteJid || '';
  if (sender.endsWith('@lid')) {
  const resolved = await sock.signalRepository.lidMapping.getPNForLID(sender);
- console.log(`LID ${sender} ${resolved ?? 'unknown'}`);
+ console.log(`LID ${sender} → ${resolved ?? 'unknown'}`);
  }
  }
 });
@@ -461,7 +498,10 @@ sock.ev.on('messages.upsert', async ({ messages }) => {
 For maximum reliability, resolve LIDs in this priority order:
 
 ```javascript
-async function resolveLid(lidJid, sock, lidPhoneCache) {
+import fs from 'node:fs';
+
+// chatJid is the group the message came from
+async function resolveLid(lidJid, chatJid, sock, lidPhoneCache) {
  const lidNum = lidJid.split('@')[0].split(':')[0].replace(/\D/g, '');
  if (!lidNum) return null;
 
@@ -875,7 +915,7 @@ await sock.optInIntegrators([12]);
 | `USyncPictureProtocol` | Fetch a user's profile picture ID/direct path |
 | `USyncUsernameProtocol` | Resolve usernames |
 | `UsyncBotProfileProtocol` | Fetch AI bot profile data |
-| `UsyncLIDProtocol` | Resolve LID phone-number pairs |
+| `UsyncLIDProtocol` | Resolve LID↔phone-number pairs |
 
 <details>
 <summary>Running a USync query</summary>
@@ -935,7 +975,7 @@ const sent = await sock.sendMessage(jid, { text: 'Original' });
 await sock.sendMessage(jid, { text: 'Edited!', edit: sent.key });
 await sock.sendMessage(jid, { delete: sent.key });
 
-await sock.sendMessage(jid, { react: { text: '', key: m.key } });
+await sock.sendMessage(jid, { react: { text: '👍', key: m.key } });
 await sock.sendMessage(jid, { react: { text: '', key: m.key } }); // remove reaction
 ```
 </details>
@@ -1336,6 +1376,22 @@ await sock.sendStatusMention({ audio: fs.readFileSync('./note.mp3') }, [groupJid
 For full manual control you can also send to `status@broadcast` yourself and pass `statusJidList` in the message options to choose exactly who receives it.
 </details>
 
+<details>
+<summary>Using GladdyHandler Directly</summary>
+
+```javascript
+// GladdyHandler and gladdyHandler are both exposed on the socket
+const { gladdyHandler } = sock;
+
+const paymentContent = await gladdyHandler.handlePayment(content, quoted);
+const interactive = await gladdyHandler.handleInteractive(content, jid, quoted);
+const album = await gladdyHandler.handleAlbum(content, jid, quoted);
+const event = await gladdyHandler.handleEvent(content, jid, quoted);
+const pollResult = await gladdyHandler.handlePollResult(content, jid, quoted);
+const groupStory = await gladdyHandler.handleGroupStory(content, jid, quoted);
+```
+</details>
+
 ### Payment Request Messages
 
 <details>
@@ -1365,7 +1421,7 @@ await sock.sendMessage(jid, {
  description: 'Best bot script available',
  thumbnail: { url: 'https://example.com/product.jpg' },
  productId: 'PROD001',
- retailerId: 'xhclinton',
+ retailerId: 'RETAIL001',
  url: 'https://github.com/GladdyKing/GLADDY_BAILEYS',
  body: 'Full featured automation',
  footer: 'Special price',
@@ -1709,21 +1765,6 @@ store.bind(sock.ev);
 ```
 </details>
 
-<details>
-<summary>Using GladdyHandler Directly</summary>
-
-```javascript
-// GladdyHandler and gladdyHandler are both exposed on the socket
-const { gladdyHandler } = sock;
-
-const paymentContent = await gladdyHandler.handlePayment(content, quoted);
-const interactive = await gladdyHandler.handleInteractive(content, jid, quoted);
-const album = await gladdyHandler.handleAlbum(content, jid, quoted);
-const event = await gladdyHandler.handleEvent(content, jid, quoted);
-const pollResult = await gladdyHandler.handlePollResult(content, jid, quoted);
-const groupStory = await gladdyHandler.handleGroupStory(content, jid, quoted);
-```
-</details>
 
 ---
 
@@ -1916,4 +1957,14 @@ Amon, thank you for the long hours, the ideas and the support. You helped a lot,
 
  Star the repository if this helped you!
 
+</div>
+
+<div align="center">
+
+<a href="https://whatsapp.com/channel/0029VbAhyS28aKvMWmEiHt1M"><img src="https://img.shields.io/badge/WhatsApp%20Channel-Gladdy%20Tech-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Channel"/></a>
+<a href="https://m.youtube.com/@GLADDYTECH"><img src="https://img.shields.io/badge/YouTube-GLADDY%20TECH-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"/></a>
+<a href="https://github.com/GladdyKing"><img src="https://img.shields.io/badge/GitHub-GladdyKing-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=900&color=00E5FF&center=true&vCenter=true&width=700&height=50&lines=Code.+Create.+Repeat.%3BStay+Gladdy.+Stay+Tech." alt="Stay Gladdy. Stay Tech."/>
+<img src="https://capsule-render.vercel.app/api?color=gradient&customColorList=6&type=waving&height=160&section=footer&text=THANK+YOU&fontSize=46&animation=fadeIn&fontAlignY=68" width="100%" alt="Thank you"/>
 </div>
