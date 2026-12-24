@@ -1901,7 +1901,7 @@ A big thank you to **Amon ([amondev254](https://github.com/amondev254))** — th
 Amon, thank you for the long hours, the ideas and the support. You helped a lot, and this project is better because of you. 🙏
 
 **Find Amon here:**
-- **WhatsApp:** 0138300850
+- **WhatsApp:** [+254138300850](https://wa.me/254138300850)
 - **Telegram:** [@Demon_lord_dev](https://t.me/Demon_lord_dev)
 - **WhatsApp Channel:** [Follow the AMON-XMD channel on WhatsApp](https://whatsapp.com/channel/0029VbDyZnG7NoZzRQbTHY0z)
 - **GitHub:** [amondev254](https://github.com/amondev254)
