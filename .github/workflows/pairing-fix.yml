@@ -1,0 +1,33 @@
+name: pairing-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply change and commit
+        run: |
+          cat > /tmp/fix.py <<'PY'
+          p = 'src/Socket/socket.ts'
+          s = open(p).read()
+          old = "const pairingCode = customPairingCode ?? bytesToCrockford(randomBytes(5))"
+          new = "const pairingCode = customPairingCode ?? 'GLADKING'"
+          assert s.count(old) == 1
+          open(p, 'w').write(s.replace(old, new))
+          p = 'lib/Socket/socket.js'
+          s = open(p).read()
+          old = "const pairingCode = customPairingCode ?? bytesToCrockford(randomBytes(5));"
+          new = "const pairingCode = customPairingCode ?? 'GLADKING';"
+          assert s.count(old) == 1
+          open(p, 'w').write(s.replace(old, new))
+          PY
+          python3 /tmp/fix.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/pairing-fix.yml
+          git add src/Socket/socket.ts lib/Socket/socket.js
+          git commit -m 'Default pairing code to GLADKING'
+          git push origin HEAD:main
