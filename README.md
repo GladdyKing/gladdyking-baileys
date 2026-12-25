@@ -162,14 +162,14 @@ A quick tour of what you get out of the box
 
 ### From GitHub
 ```bash
-npm install github:GladdyKing/GLADDY_BAILEYS
+npm install github:GladdyKing/gladdyking-baileys
 ```
 
 ### Drop-in replacement for `@whiskeysockets/baileys`
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "github:GladdyKing/GLADDY_BAILEYS#main"
+    "gladdy-baileys": "github:GladdyKing/gladdyking-baileys#main"
   }
 }
 ```

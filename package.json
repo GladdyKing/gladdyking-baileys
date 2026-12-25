@@ -15,9 +15,9 @@
     "bails",
     "automation"
   ],
-  "homepage": "https://github.com/GladdyKing/GLADDY_BAILEYS",
+  "homepage": "https://github.com/GladdyKing/gladdyking-baileys",
   "repository": {
-    "url": "git+https://github.com/GladdyKing/GLADDY_BAILEYS.git"
+    "url": "git+https://github.com/GladdyKing/gladdyking-baileys.git"
   },
   "license": "MIT",
   "author": "Gladdy King (GladdyKing)",
